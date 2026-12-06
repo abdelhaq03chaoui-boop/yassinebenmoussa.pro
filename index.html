@@ -23,8 +23,9 @@ nav a{color:#777}nav a.on{color:#111}
 .burger:before{top:0}.burger:after{bottom:0}
 main{padding:0 4px 4px}
 section{display:none}section.on{display:block}
-.masonry{columns:3 300px;column-gap:4px}
-.masonry img{width:100%;display:block;margin-bottom:4px;break-inside:avoid;cursor:zoom-in;background:#f3f3f3}
+.masonry{display:flex;gap:4px;align-items:flex-start}
+.masonry .col{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.masonry img{width:100%;display:block;cursor:zoom-in;background:#f3f3f3}
 .head{padding:36px 4vw 30px}
 .head h2{font-weight:400;font-size:22px}
 .head .meta{color:#888;max-width:620px}
@@ -37,7 +38,7 @@ section{display:none}section.on{display:block}
 .page h2{font-weight:400;font-size:22px;margin-bottom:24px}
 .page p{margin-bottom:18px;color:#333}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;padding:36px 4vw 80px;align-items:start}
-.about img{width:100%;display:block}
+.about img{width:100%;display:block}.aimgs{display:flex;flex-direction:column;gap:4px}
 .list{list-style:none}
 .list li{display:grid;grid-template-columns:80px 1fr;padding:12px 0;border-top:1px solid #eee}
 .list li:last-child{border-bottom:1px solid #eee}
@@ -54,7 +55,7 @@ footer{padding:50px 4vw 40px;color:#999;font-size:13px;display:flex;justify-cont
  .burger{display:block}
  nav{display:none;position:fixed;inset:68px 0 0 0;background:#fff;flex-direction:column;gap:18px;padding:30px 22px;font-size:20px}
  nav.open{display:flex}
- .masonry{columns:2;column-gap:3px}.masonry img{margin-bottom:3px}
+ .masonry,.masonry .col{gap:3px}
  .about{grid-template-columns:1fr}
 }
 </style>
@@ -72,7 +73,7 @@ footer{padding:50px 4vw 40px;color:#999;font-size:13px;display:flex;justify-cont
  <section id="work"><div class="head"><h2>Work</h2></div><div class="series" id="serieslist"></div></section>
  <div id="seriespages"></div>
  <section id="about"><div class="about">
-  <img src="https://drive.google.com/thumbnail?id=1OfWHEbx8gVwtriaDmhBSciatKv45lP3e&sz=w1400" alt="Yassine Benmoussa with his photobook">
+  <div class="aimgs"><img src="https://drive.google.com/thumbnail?id=15Wkv27vKs_Nr0lyGUa209i_qYlOqqrCD&sz=w1400" alt="Yassine Benmoussa"><img src="https://drive.google.com/thumbnail?id=1vHuP-CmeYNfQMhrRDQE2vcN7ik3OVq_m&sz=w1400" alt="Yassine Benmoussa with his photobook"></div>
   <div>
    <h2 style="font-weight:400;font-size:22px;margin-bottom:24px">About</h2>
    <p>Yassine Benmoussa is a filmmaker, photographer and visual artist born in Fez, Morocco. He grew up in an artistic family — his father played violin in the Andalusian musical tradition.</p>
@@ -93,13 +94,14 @@ footer{padding:50px 4vw 40px;color:#999;font-size:13px;display:flex;justify-cont
 <footer><span>© 2026 Yassine Benmoussa</span><a href="mailto:contact@yassinebenmoussa.pro">contact@yassinebenmoussa.pro</a></footer>
 <div class="lb" id="lb"><button class="x" onclick="closeLb()">Close</button><button class="p" onclick="step(-1)">←</button><img id="lbimg" alt=""><button class="n" onclick="step(1)">→</button><span class="c" id="lbc"></span></div>
 <script>
-var S=[{"id": "visage", "t": "À la recherche d'un visage perdu", "y": "2024–2026", "d": "Portraits of more than fifty artists connected to Fez, made over two years — a memory of the city held in faces rather than monuments.", "img": ["1HRtl_GhsWMFImjEKriYyyOq13P5kzA9o", "1W9DXrpYn5Z02Y-P4IJI3LJV5vWZUQvQ_", "1MdrbW1m9UgRrNxbyWkfPDYlBnNQvLL-Y", "1LS4xG5VguN5u_1S_Y_Gn8CaTgjWUSbx8", "1H2VMrCVWpI4kAVtCkJszf0teVb182-DZ", "1pjVDY_UfxzCvPpmKB8RTnY55tDqvDERa", "1W3RmD1BpU0ZhUYmPMrpMAxZYIupXLZ4V", "1636MVW1-lwIgpdXD7G-OCMjaXhIdUL14", "1edU7o5padIVO7tNCa-ImVlQwlCH_me7f", "1aOW0HSCHKR8rt4TVpQ5eAz4D6gdDLSOS", "17EuCBCCJt3Hwjv4axJPn-fBLbdS1qBYX", "1QLQqvOIRGZvOwz8s6Yr0dHp-S5otXUBc", "1RQLrgPd9leUj5paWjfwprGXLcqyw-qUu", "1sby1XL-Ce6Il4vffBY1mmQ4Q00FOO41H", "1dFCWMOGowm2bxsrhK2zhnr2sI_QQymDa", "1hoYSaBJNFxsH_d60c4zQECyOuxQ-_cyK"]}, {"id": "photobook", "t": "Photobook", "y": "", "d": "The photobook of À la recherche d'un visage perdu.", "img": ["1OfWHEbx8gVwtriaDmhBSciatKv45lP3e", "1vHuP-CmeYNfQMhrRDQE2vcN7ik3OVq_m", "1HSJQg_pQpbfr59x6gOZIyy6MV7Hs5Lsl", "1NJtsHqknE1giFibaBPkGJDHIWLcSS4q9", "1C3rMCZ2-nnpNkYAGUyf6hQ-7KmsLYVVk", "1pne4eE9on_sDHHHF5qjcyTPcrEvjjdax", "17Pu4IwCVOHcs-9FtV7CELpr_czh9X0Lr"]}, {"id": "exhibition", "t": "Exhibition — Centre Les Étoiles de la Médina", "y": "", "d": "Installation views, Centre Les Étoiles de la Médina, Fez.", "img": ["19x0-peuWTzSoNvSyzS139xxuhlKCmm-0", "1UUvEFhqm15Rei_ZuxCLHZ_c2K9NK1-uE", "1h0xZImvB8BlWbkzQWwhwlVAUIY3dH-xR", "1brd4kkF3N1dJXRUmG9xA7jgbjLokigdE", "1Di7x2sl-1UmKd-Rbt-Dd3eo5mpw9MxIk", "1eKXa16PGYaNG4OUOURwWwc6CLJxFxYkG", "1HgR7C0UAesOOMu5YEhPz67hrTJE9t01X", "1rZE9wwmin_jiif6vCxSaEs4sS08vtaNK", "1b-KOlpoiTvZYSD1RVn-z77M953Pj9BA_", "1U-d6cQVc9HLVXj28HHg4HzCyuVosU_cl"]}, {"id": "photographs", "t": "Photographs", "y": "", "d": "Selected photographs.", "img": ["1VgTS3AP5CZ6FJVkgd4M0DK6HfYNLk3x6", "1Cjlw_1YQuSzT5-WGN6MAxzBZbpmdE7rN", "1Ezp9UaXYzVI6o_yyhQqs6YCoETVhbfUk", "1MYjAggWRrnrxnnMgypBUxSD-7qBPF8X0", "1ip1GiCZkGXHJcBQxLWFp-pegmqATz41b", "1AcW4RJ081xzHEeFUSRYusduiMaCpt_zf", "1ORRncn1PqrBEfZRdZZgGTZKO1s_EZLMt", "1rZqTiXaXWzJjy5MOjjsVPogZ-zywWcAZ", "1gmLFsMpG5DCCcm7U1M-B2cTcWwCIE_MN", "197Xck9JgKPCjzZKLdNAZ9W5hQ_dCcm5m", "1QM1RcyHgxTHw4d1KO_bwgp1zgGwguY8G", "1SD0Kwpqs3DHxPmRxlc0e-Jcr8Vlrp21X", "1VUSmK2rmYOL2on31QSGDdFEMsgCTXqek", "1QWyHccfmzCT4xQSbLas02RX-xxpyYQUC", "1xSswEqNdLAj7DaXfrRdalBvNGRPEiOQ0", "1OLv-PUqB1Jhw_021d1sWUGmiZMt48OGQ", "1eCjFgQ-7YXT6_fz60YpgD4SaPil0UA7X", "1VtJLBiCF7nnuZHD7viijnZ8fFP6zAiU3", "1dD6x_xiDy7sofLnf3BUpPy3hJCzqm0ZB", "1wmP9Zq8QF6MSpmD3jN9NhmeRHk1CplOF", "1B4clF11muxPAvNdIfsFWzJ6CuPn8r9BV", "1oYSHxzL7FAsIcCRTWqX6lAuN_2oTwl1R", "1ZLBOCUuM6kAjo-GZJp3pfgpg2GlKIjje", "1zfXyQoQRlDFXOTLoweAKnM0Y-FSNI93O", "1EcCehmI2rNL4qZUMjI1NI6vQmMCe_av4", "15Wkv27vKs_Nr0lyGUa209i_qYlOqqrCD", "13ndiekgfWsTRuoZpMbK3bVcwzGoudgPb", "1eaofak5wq8PYik_uZdB5hiHNGvdocE3h", "1FTWiML9IHxKzun59isToxKohQLA3lwpE", "1Ir5q-yKildjk5NoT2sm6ZpN9lN2t9yz5", "10dF5KA0q3lPE45JjcCl0d3S0TDI2m6FP"]}, {"id": "film", "t": "Le Dernier Souffle", "y": "", "d": "Short film, written and directed by Yassine Benmoussa.", "img": ["1HsJdWHcYm3B88cBTZbmBI94XNkyjsSFU"]}];
+var S=[{"id": "visage", "t": "À la recherche d'un visage perdu", "y": "2024–2026", "d": "Portraits of more than fifty artists connected to Fez, made over two years — a memory of the city held in faces rather than monuments.", "img": ["1HRtl_GhsWMFImjEKriYyyOq13P5kzA9o", "1W9DXrpYn5Z02Y-P4IJI3LJV5vWZUQvQ_", "1MdrbW1m9UgRrNxbyWkfPDYlBnNQvLL-Y", "1LS4xG5VguN5u_1S_Y_Gn8CaTgjWUSbx8", "1H2VMrCVWpI4kAVtCkJszf0teVb182-DZ", "1pjVDY_UfxzCvPpmKB8RTnY55tDqvDERa", "1W3RmD1BpU0ZhUYmPMrpMAxZYIupXLZ4V", "1636MVW1-lwIgpdXD7G-OCMjaXhIdUL14", "1edU7o5padIVO7tNCa-ImVlQwlCH_me7f", "1aOW0HSCHKR8rt4TVpQ5eAz4D6gdDLSOS", "17EuCBCCJt3Hwjv4axJPn-fBLbdS1qBYX", "1QLQqvOIRGZvOwz8s6Yr0dHp-S5otXUBc", "1RQLrgPd9leUj5paWjfwprGXLcqyw-qUu", "1sby1XL-Ce6Il4vffBY1mmQ4Q00FOO41H", "1dFCWMOGowm2bxsrhK2zhnr2sI_QQymDa", "1hoYSaBJNFxsH_d60c4zQECyOuxQ-_cyK", "1iTYQHCSDh_hods41R3sidnBZmFTVZHsm", "1j312zQ1sPfev7jICrNwSwu3lqKH0fnMC", "16WnAX6WqQyU8e7RirZx0GeVRnm_ONApb", "1sntJ_jQyzHPhMjFq5aVkQZ5t3pI40FPs", "14ZgTl1o55tI6VkxRzLtGt7PDOc2OLyMD", "1cWNBT5grTAF7Q2ZQOGrE1k4u6iWYYjAi", "182pAFojfNxrowei5EVeJsRrKhjQN6FDJ", "1KoJnqeoweot5v47chPg0TR4KbzoByQCR"]}, {"id": "photobook", "t": "Photobook", "y": "", "d": "The photobook of À la recherche d'un visage perdu.", "img": ["1OfWHEbx8gVwtriaDmhBSciatKv45lP3e", "1vHuP-CmeYNfQMhrRDQE2vcN7ik3OVq_m", "1HSJQg_pQpbfr59x6gOZIyy6MV7Hs5Lsl", "1NJtsHqknE1giFibaBPkGJDHIWLcSS4q9", "1C3rMCZ2-nnpNkYAGUyf6hQ-7KmsLYVVk", "1pne4eE9on_sDHHHF5qjcyTPcrEvjjdax", "17Pu4IwCVOHcs-9FtV7CELpr_czh9X0Lr"]}, {"id": "exhibition", "t": "Exhibition — Centre Les Étoiles de la Médina", "y": "", "d": "Installation views, Centre Les Étoiles de la Médina, Fez.", "img": ["19x0-peuWTzSoNvSyzS139xxuhlKCmm-0", "1UUvEFhqm15Rei_ZuxCLHZ_c2K9NK1-uE", "1h0xZImvB8BlWbkzQWwhwlVAUIY3dH-xR", "1brd4kkF3N1dJXRUmG9xA7jgbjLokigdE", "1Di7x2sl-1UmKd-Rbt-Dd3eo5mpw9MxIk", "1eKXa16PGYaNG4OUOURwWwc6CLJxFxYkG", "1HgR7C0UAesOOMu5YEhPz67hrTJE9t01X", "1rZE9wwmin_jiif6vCxSaEs4sS08vtaNK", "1b-KOlpoiTvZYSD1RVn-z77M953Pj9BA_", "1U-d6cQVc9HLVXj28HHg4HzCyuVosU_cl"]}, {"id": "photographs", "t": "Photographs", "y": "", "d": "Selected photographs.", "img": ["1VgTS3AP5CZ6FJVkgd4M0DK6HfYNLk3x6", "1Cjlw_1YQuSzT5-WGN6MAxzBZbpmdE7rN", "1Ezp9UaXYzVI6o_yyhQqs6YCoETVhbfUk", "1MYjAggWRrnrxnnMgypBUxSD-7qBPF8X0", "1ip1GiCZkGXHJcBQxLWFp-pegmqATz41b", "1AcW4RJ081xzHEeFUSRYusduiMaCpt_zf", "1ORRncn1PqrBEfZRdZZgGTZKO1s_EZLMt", "1rZqTiXaXWzJjy5MOjjsVPogZ-zywWcAZ", "1gmLFsMpG5DCCcm7U1M-B2cTcWwCIE_MN", "197Xck9JgKPCjzZKLdNAZ9W5hQ_dCcm5m", "1QM1RcyHgxTHw4d1KO_bwgp1zgGwguY8G", "1SD0Kwpqs3DHxPmRxlc0e-Jcr8Vlrp21X", "1VUSmK2rmYOL2on31QSGDdFEMsgCTXqek", "1QWyHccfmzCT4xQSbLas02RX-xxpyYQUC", "1xSswEqNdLAj7DaXfrRdalBvNGRPEiOQ0", "1OLv-PUqB1Jhw_021d1sWUGmiZMt48OGQ", "1eCjFgQ-7YXT6_fz60YpgD4SaPil0UA7X", "1VtJLBiCF7nnuZHD7viijnZ8fFP6zAiU3", "1dD6x_xiDy7sofLnf3BUpPy3hJCzqm0ZB", "1wmP9Zq8QF6MSpmD3jN9NhmeRHk1CplOF", "1B4clF11muxPAvNdIfsFWzJ6CuPn8r9BV", "1oYSHxzL7FAsIcCRTWqX6lAuN_2oTwl1R", "1ZLBOCUuM6kAjo-GZJp3pfgpg2GlKIjje", "1zfXyQoQRlDFXOTLoweAKnM0Y-FSNI93O", "1EcCehmI2rNL4qZUMjI1NI6vQmMCe_av4", "15Wkv27vKs_Nr0lyGUa209i_qYlOqqrCD", "13ndiekgfWsTRuoZpMbK3bVcwzGoudgPb", "1eaofak5wq8PYik_uZdB5hiHNGvdocE3h", "1FTWiML9IHxKzun59isToxKohQLA3lwpE", "1Ir5q-yKildjk5NoT2sm6ZpN9lN2t9yz5", "10dF5KA0q3lPE45JjcCl0d3S0TDI2m6FP"]}, {"id": "film", "t": "Le Dernier Souffle", "y": "", "d": "Short film, written and directed by Yassine Benmoussa.", "img": ["1HsJdWHcYm3B88cBTZbmBI94XNkyjsSFU"]}];
 var T=function(id,w){return 'https://drive.google.com/thumbnail?id='+id+'&sz=w'+w};
 function im(id,set,i,w){return '<img loading="lazy" src="'+T(id,w||900)+'" data-set="'+set+'" data-i="'+i+'" alt="">'}
 var ALL=[];S.forEach(function(s){if(s.id!=='exhibition'&&s.id!=='photobook')s.img.forEach(function(x){ALL.push(x)})});
 var mix=[],lists=S.filter(function(s){return s.id==='visage'||s.id==='photographs'}).map(function(s){return s.img.slice()});
 while(lists.some(function(l){return l.length})){lists.forEach(function(l){if(l.length)mix.push(l.shift())})}
 mix.push.apply(mix,S.filter(function(s){return s.id==='film'})[0].img);
+var PIN=["1wmP9Zq8QF6MSpmD3jN9NhmeRHk1CplOF", "13ndiekgfWsTRuoZpMbK3bVcwzGoudgPb", "1QM1RcyHgxTHw4d1KO_bwgp1zgGwguY8G", "1FTWiML9IHxKzun59isToxKohQLA3lwpE", "1edU7o5padIVO7tNCa-ImVlQwlCH_me7f", "1HRtl_GhsWMFImjEKriYyyOq13P5kzA9o", "1W9DXrpYn5Z02Y-P4IJI3LJV5vWZUQvQ_"];mix=PIN.concat(mix.filter(function(x){return PIN.indexOf(x)<0}));
 var SETS={home:mix};
 document.getElementById('all').innerHTML=mix.map(function(id,i){return im(id,'home',i)}).join('');
 S.forEach(function(s){
@@ -107,6 +109,8 @@ S.forEach(function(s){
  document.getElementById('serieslist').insertAdjacentHTML('beforeend','<a href="#w-'+s.id+'"><img loading="lazy" src="'+T(s.img[0],900)+'" alt=""><span>'+s.t+'</span></a>');
  document.getElementById('seriespages').insertAdjacentHTML('beforeend','<section id="w-'+s.id+'"><div class="head"><h2>'+s.t+'</h2><div class="meta">'+(s.y?s.y+' — ':'')+s.d+'</div></div><div class="masonry">'+s.img.map(function(id,i){return im(id,s.id,i)}).join('')+'</div></section>');
 });
+function lay(){var n=innerWidth<760?2:3;document.querySelectorAll('.masonry').forEach(function(m){var imgs=m._imgs||(m._imgs=[].slice.call(m.querySelectorAll('img')));if(m._n===n)return;m._n=n;m.innerHTML='';var cols=[];for(var k=0;k<n;k++){var c=document.createElement('div');c.className='col';m.appendChild(c);cols.push(c)}imgs.forEach(function(im,i){cols[i%n].appendChild(im)})})}
+lay();addEventListener('resize',lay);
 var cur=[],ci=0;
 document.addEventListener('click',function(e){var t=e.target;if(t.tagName==='IMG'&&t.dataset.set){cur=SETS[t.dataset.set];ci=+t.dataset.i;openLb()}});
 function openLb(){document.getElementById('lbimg').src=T(cur[ci],2200);document.getElementById('lbc').textContent=(ci+1)+' / '+cur.length;document.getElementById('lb').classList.add('on')}
@@ -123,4 +127,3 @@ addEventListener('hashchange',show);show();
 </script>
 </body>
 </html>
-
