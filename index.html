@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yassine Benmoussa</title>
+<meta name="description" content="Yassine Benmoussa Official Website">
+<meta name="theme-color" content="#ffffff">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff;color:#111}
+  body{font:13px/1.8 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  a:hover{opacity:.5}
+  .site{display:grid;grid-template-columns:240px 1fr;min-height:100vh;padding:48px 56px}
+  header h1{font-size:13px;font-weight:500;letter-spacing:.06em;margin-bottom:40px}
+  nav ul{list-style:none}
+  nav li{margin-bottom:6px}
+  nav a{color:#888}
+  nav a.on{color:#111}
+  main{max-width:620px;padding-top:2px}
+  section{display:none}
+  section.on{display:block}
+  h2{font-size:13px;font-weight:500;margin-bottom:32px}
+  p{margin-bottom:18px;color:#333}
+  .list{list-style:none}
+  .list li{display:grid;grid-template-columns:70px 1fr;padding:9px 0;border-top:1px solid #eee}
+  .list li:last-child{border-bottom:1px solid #eee}
+  .y{color:#888}
+  .note{color:#aaa}
+  footer{grid-column:1/-1;margin-top:96px;color:#aaa;font-size:11px;display:flex;justify-content:space-between}
+  @media(max-width:720px){
+    .site{grid-template-columns:1fr;padding:28px 22px}
+    header h1{margin-bottom:16px}
+    nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:44px}
+  }
+</style>
+</head>
+<body>
+<div class="site">
+  <header>
+    <h1><a href="#biography">Yassine Benmoussa</a></h1>
+    <nav><ul>
+      <li><a href="#biography">Biography</a></li>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#festivals">Festivals</a></li>
+      <li><a href="#press">Press</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </header>
+
+  <main>
+    <section id="biography">
+      <h2>Biography</h2>
+      <p>Yassine Benmoussa is an artist based in Morocco. [Short presentation — two or three sentences on practice, themes and medium.]</p>
+      <p>[Background — training, key moments, collaborations.]</p>
+    </section>
+
+    <section id="works">
+      <h2>Works</h2>
+      <p class="note">Coming soon.</p>
+    </section>
+
+    <section id="festivals">
+      <h2>Festivals</h2>
+      <ul class="list">
+        <li><span class="y">2026</span><span>Festival name, City, Country</span></li>
+        <li><span class="y">2025</span><span>Festival name, City, Country</span></li>
+        <li><span class="y">2024</span><span>Festival name, City, Country</span></li>
+      </ul>
+    </section>
+
+    <section id="press">
+      <h2>Press</h2>
+      <ul class="list">
+        <li><span class="y">2026</span><span>Title of article or interview — Media name</span></li>
+        <li><span class="y">2025</span><span>Title of article or interview — Media name</span></li>
+        <li><span class="y">2024</span><span>Title of article or interview — Media name</span></li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p><a href="mailto:contact@yassinebenmoussa.pro">contact@yassinebenmoussa.pro</a></p>
+    </section>
+  </main>
+
+  <footer><span>© 2026 Yassine Benmoussa</span><a href="#top" onclick="scrollTo(0,0);return false">↑</a></footer>
+</div>
+<script>
+  function show(){
+    var id=(location.hash||'#biography').slice(1);
+    if(!document.getElementById(id)) id='biography';
+    document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id===id)});
+    document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)});
+  }
+  addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
